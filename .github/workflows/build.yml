@@ -1,0 +1,26 @@
+name: Compilar Toto Tune
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Configurar
+        run: cmake -B build -A x64
+
+      - name: Compilar
+        run: cmake --build build --config Release --parallel
+
+      - name: Subir plugin
+        uses: actions/upload-artifact@v7
+        with:
+          name: TotoTune-Windows
+          if-no-files-found: error
+          path: |
+            build/TotoTune_artefacts/Release/VST3
+            build/TotoTune_artefacts/Release/Standalone
